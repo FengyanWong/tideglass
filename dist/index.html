@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c2028">
+  <meta name="description" content="Turn the mirrors on an illustrated sea chart to light every lighthouse. Play twelve coastal puzzles and a new daily crossing.">
+  <title>Tideglass · Gull Harbour</title>
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="preload" href="assets/Fraunces.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="board.css">
+  <script defer src="engine.js"></script>
+  <script defer src="board.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <a class="skip" href="#chart">Go to the mirrors</a>
+  <header class="mast">
+    <div class="frame mast-inner">
+      <div class="brand"><img src="mark.svg" width="40" height="44" alt="">Tideglass</div>
+      <nav aria-label="Game controls">
+        <button class="nav-link" data-command="book" aria-label="Chart book"><i data-icon="book"></i><span><span class="book-prefix">Chart </span>book</span></button>
+        <button class="nav-link" data-command="daily" id="daily"><i data-icon="calendar"></i><span>Daily<span class="long-label"> chart</span></span></button>
+        <span class="rule" aria-hidden="true"></span>
+        <button class="nav-icon" data-command="sound" id="sound" aria-pressed="false" aria-label="Sound" title="Turn sound on"><i data-icon="mute"></i></button>
+        <button class="nav-icon" data-command="help" aria-label="How to play" title="How to play"><i data-icon="help"></i></button>
+      </nav>
+    </div>
+  </header>
+  <main class="frame">
+    <div class="desk">
+      <section class="briefing" aria-labelledby="level-title">
+        <div class="postcard">
+          <div class="landscape"><img id="illustration" src="assets/harbour.webp" alt="A striped lighthouse sweeping its light over the sea at dusk"></div>
+          <div class="paper-copy">
+            <div class="eyebrow" id="chapter"></div>
+            <h1 id="level-title" tabindex="-1">Gull Harbour</h1>
+            <p class="objective" id="objective">Turn the mirrors to light all three lighthouses at once.</p>
+          </div>
+          <div class="scoreboard" aria-label="Current score">
+            <div><div class="stat-title">Beacons lit</div><div class="stat-value"><span id="lit">1</span><span class="stat-total" id="total"> / 3</span></div></div>
+            <div><div class="stat-title">Turns</div><div class="stat-value" id="turns">0</div></div>
+            <button class="par" data-command="par" aria-label="About par"><span class="stat-title">Par<i data-icon="info"></i></span><span class="stat-value" id="par"></span></button>
+          </div>
+        </div>
+        <aside class="instrument-key" aria-label="Chart key">
+          <div class="key-top"><h2>Chart key</h2><button class="guide-link" data-command="help">How to play</button></div>
+          <div id="key-items"></div>
+        </aside>
+      </section>
+      <section class="board-panel" aria-label="Light puzzle">
+        <div class="board-frame">
+          <div id="chart" tabindex="-1" aria-label="Sea chart"></div>
+        </div>
+        <div class="toolbar">
+          <div class="basic-tools">
+            <button id="undo" class="plain" data-command="undo" title="Undo one turn (Z)"><i data-icon="undo"></i>Undo</button>
+            <div class="rule"></div>
+            <button id="reset" class="plain" data-command="reset"><i data-icon="reset"></i>Reset</button>
+          </div>
+          <span id="tool-message"></span>
+          <button class="main-action" id="assist" data-command="hint"><i data-icon="hint"></i>Hint</button>
+        </div>
+      </section>
+    </div>
+    <section class="voyage" aria-label="Voyage progress">
+      <button class="voyage-link" data-command="book"><i data-icon="compass"></i><span>Voyage</span><span id="voyage-score"></span></button>
+      <div id="stops" aria-label="Select a chart"></div>
+    </section>
+    <div role="status" aria-live="polite" id="live" class="sr-only"></div>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div id="content"></div></dialog>
+  <noscript>Enable JavaScript in your browser to play Tideglass.</noscript>
+</body>
+</html>

@@ -1,0 +1,156 @@
+/* Chart controls live over a single scalable drawing, so the whole mirror cell
+   stays interactive even when the board is narrower than a phone screen. */
+.tide-chart {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #10303b;
+  line-height: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tide-chart > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.tide-chart .tg-coordinate {
+  fill: #91b7b9;
+  font: 500 14px/1 ui-monospace, "SFMono-Regular", Consolas, monospace;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.tide-chart button.tg-turn {
+  position: absolute;
+  display: block;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  max-width: none;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  transform: none;
+  touch-action: manipulation;
+  background: transparent;
+  color: #f9eabd;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tide-chart .tg-turn::before {
+  position: absolute;
+  content: "";
+  inset: 11%;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  transition: border-color 140ms, background-color 140ms;
+}
+
+@media (hover: hover) {
+  .tide-chart .tg-turn:hover::before {
+    border-color: #ffdfab8f;
+    background: #ffe5af10;
+  }
+}
+
+.tide-chart .tg-turn:active::before {
+  background-color: #fff9e134;
+}
+
+.tide-chart .tg-turn:focus-visible::before {
+  border: 2px solid #fff3c7;
+  outline: 2px solid #112b36;
+  outline-offset: 1px;
+}
+
+.tide-chart .tg-angle {
+  transform-origin: 0 0;
+  transform-box: view-box;
+  transition: transform 190ms cubic-bezier(.24, .77, .32, 1);
+}
+
+.tide-chart .tg-angle.tg-slash {
+  transform: rotate(-45deg);
+}
+
+.tide-chart .tg-angle.tg-backslash {
+  transform: rotate(45deg);
+}
+
+.tide-chart .tg-shine,
+.tide-chart .tg-powered {
+  opacity: 0;
+  transition: opacity 180ms ease-in-out;
+}
+
+.tide-chart .is-lit .tg-shine,
+.tide-chart .is-lit .tg-powered {
+  opacity: 1;
+}
+
+.tide-chart .tg-stream {
+  animation: tg-course 3s linear infinite;
+}
+
+.tide-chart .tg-beacon .tg-shine {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.tide-chart .tg-beacon.is-lit .tg-shine {
+  animation: tg-breathe 3.8s ease-in-out infinite;
+}
+
+.tide-chart .tg-suggestion {
+  display: none;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.tide-chart .tg-hinted .tg-suggestion {
+  display: inline;
+  animation: tg-point 1.9s ease-in-out infinite;
+}
+
+@keyframes tg-course {
+  to { stroke-dashoffset: -135; }
+}
+
+@keyframes tg-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+@keyframes tg-point {
+  0%, 100% { opacity: .84; transform: scale(.96); }
+  50% { opacity: 1; transform: scale(1.035); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tide-chart *, .tide-chart *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.tg-symbol {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tg-symbol .tg-powered,
+.tg-symbol .tg-shine,
+.tg-symbol .tg-suggestion {
+  display: none;
+}
